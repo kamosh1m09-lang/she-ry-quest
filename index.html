@@ -1,50 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100b2c">
-<title>She’riy Quest 2.0</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-:root{--bg:#0b0820;--p:#1b1440;--p2:#292052;--v:#9b5cff;--c:#54e7ff;--g:#ffd76a;--t:#f8f4ff;--m:#bdb4dc;--ok:#6af0b0;--bad:#ff7d9a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#28175a,var(--bg) 60%);color:var(--t);font-family:system-ui,sans-serif}.app{max-width:620px;margin:auto;padding:17px 15px 30px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:900;font-size:19px}.brand span{color:var(--c)}.pill,.badge{background:#292052;border:1px solid #514080;border-radius:99px;padding:7px 11px;font-size:12px;color:var(--g)}.hero,.panel,.stat,.tile{border:1px solid #443273;background:linear-gradient(145deg,#211747,#120d2c);border-radius:20px;padding:17px}.hero{margin-top:16px;padding:24px;background:linear-gradient(145deg,#47247a,#171039)}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--c);font-weight:800}h1{font-size:clamp(32px,8vw,44px);line-height:1.05;margin:10px 0}h2{font-size:24px;line-height:1.2}p{color:var(--m);line-height:1.55}.primary{width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(100deg,#9a4dff,#6e6cff);color:white;font-weight:850;margin-top:12px}.secondary,.back{border:1px solid #514080;border-radius:13px;background:#292052;color:white;padding:11px}.back{background:transparent;border:0;color:var(--m);padding-left:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.stat{padding:13px}.stat strong{display:block;color:var(--g);font-size:22px}.stat span,.small{font-size:11px;color:var(--m)}.progress{height:8px;background:#302752;border-radius:99px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--c))}.section-title{margin:23px 0 10px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:110px;text-align:left;color:white}.tile .emoji{font-size:25px;display:block}.tile strong{display:block;margin:6px 0}.tile small{color:var(--m)}.screen{display:none}.screen.active{display:block}.qmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--m);gap:8px;margin:10px 0}.poem{background:#100b29;border-left:3px solid var(--g);padding:13px;border-radius:10px;color:#fff0c7;font-size:17px;line-height:1.5}.answers{display:grid;gap:9px;margin-top:14px}.answer{padding:13px;text-align:left;background:#211a47;color:white;border:1px solid #40336e;border-radius:13px}.answer.correct{border-color:var(--ok);background:#123d39}.answer.wrong{border-color:var(--bad);background:#4a1c3b}.answer:disabled{opacity:1}.feedback{display:none;padding:13px;margin-top:12px;border-radius:13px;background:#171137;border:1px solid #4b3c82}.feedback.show{display:block}.footer{text-align:center;color:#8e84b7;font-size:12px;margin-top:24px}
-</style></head>
-<body><main class="app">
-<header class="top"><div class="brand">✦ SHE’RIY <span>QUEST</span></div><div class="pill" id="level">LEVEL 1 🌙</div></header>
-<section id="home" class="screen active"><div class="hero"><div class="eyebrow">SHE’RIY SAN’ATLAR OLAMI</div><h1>Bilimingni sinab ko‘r, <span style="color:var(--g)">afsona!</span></h1><p>San’atlarni o‘rgan, savollarga javob ber va yangi darajalarni och!</p><button class="primary" onclick="start()">⚡ Sarguzashtni boshlash</button></div>
-<div class="cards"><div class="stat"><strong id="xp">0 XP</strong><span>Tajriba</span></div><div class="stat"><strong id="best">0 🔥</strong><span>Eng yaxshi combo</span></div><div class="stat"><strong id="acc">0%</strong><span>Aniqlik</span></div></div>
-<div class="row"><h3 class="section-title">Sening yo‘ling</h3><span class="badge" id="progressText">0 / 100 XP</span></div><div class="progress"><span id="progress"></span></div><p class="small">To‘g‘ri javob +10 XP. 3 ta ketma-ket javob uchun +5 XP bonus!</p>
-<h3 class="section-title">📚 Mashq bo‘limlari</h3><div class="tiles"><button class="tile" onclick="start('basic')"><span class="emoji">📖</span><strong>Asosiy san’atlar</strong><small>Tashbeh, tazod, takror...</small></button><button class="tile" onclick="start('exam')"><span class="emoji">🧠</span><strong>Imtihon sinovi</strong><small>Murakkab savollar</small></button><button class="tile" onclick="review()"><span class="emoji">🪄</span><strong>Takrorlash</strong><small>Qisqa izohlar</small></button><button class="tile" onclick="resetProgress()"><span class="emoji">🔄</span><strong>Progress</strong><small>Statistikani yangilash</small></button></div></section>
-<section id="quiz" class="screen"><button class="back" onclick="home()">← Bosh sahifa</button><div class="qmeta"><span id="count">1 / 5</span><span class="badge" id="mode">ASOSIY</span><span id="combo">Combo ×0</span></div><div class="progress"><span id="qprogress"></span></div><div class="panel"><div class="small">SHE’RIY SAN’ATNI ANIQLA</div><h2 id="question"></h2><div class="poem" id="poem"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"><strong id="fbtitle"></strong><p id="fbtext"></p><button class="primary" onclick="next()" id="next">Keyingi savol →</button></div></div></section>
-<section id="result" class="screen"><div class="hero"><div class="eyebrow">BOSQICH YAKUNLANDI</div><h1 id="resultTitle">Zo‘r ish!</h1><p id="resultText"></p><div class="cards"><div class="stat"><strong id="score">0/5</strong><span>To‘g‘ri</span></div><div class="stat"><strong id="earned">+0 XP</strong><span>Olingan XP</span></div><div class="stat"><strong id="resultCombo">0 🔥</strong><span>Combo</span></div></div><button class="primary" onclick="start()">Yana bir raund ⚡</button><button class="secondary" style="width:100%;margin-top:10px" onclick="home()">Bosh sahifa</button></div><div class="panel" style="margin-top:12px"><b>💡 Esingda tut:</b><p>Xato ham o‘rganishning bir qismi. Izohni o‘qib, yana urinib ko‘r!</p></div></section>
-<section id="review" class="screen"><button class="back" onclick="home()">← Bosh sahifa</button><h2>🪄 She’riy san’atlar eslatmasi</h2><div class="panel" id="notes"></div><button class="primary" onclick="start('exam')">Bilimimni tekshiraman →</button></section>
-<div class="footer">She’riy Quest 2.0 · O‘rgan · Javob ber · Daraja oshir ✦</div></main>
-<script>
-const qs={
-basic:[
-{q:'“Yuzing oydek porlaydi” misrasida qaysi san’at bor?',p:'Yuzing oydek porlaydi.',a:['Tazod','Tashbeh','Takror','Kinoya'],c:1,w:'“Oydek” yuzni oyga ochiq o‘xshatyapti. “-dek” o‘xshatish vositasi — tashbeh belgisi.'},
-{q:'“Tun va kun tinmay o‘tdi” ifodasida qaysi san’at bor?',p:'Tun va kun tinmay o‘tdi.',a:['Tanosub','Mubolag‘a','Tazod','Talmeh'],c:2,w:'Tun va kun — qarama-qarshi tushunchalar. Bu tazod.'},
-{q:'“Kutdim, kutdim, yana kutdim” ifodasida qaysi san’at bor?',p:'Kutdim, kutdim, yana kutdim.',a:['Takror','Istiora','Talmeh','Tanosub'],c:0,w:'“Kutdim” so‘zi ta’sirni kuchaytirish uchun qayta ishlatilgan — takror.'},
-{q:'“Ko‘z yoshim daryo bo‘ldi” ifodasida qaysi san’at yaqqol ko‘rinadi?',p:'Ko‘z yoshim daryo bo‘ldi.',a:['Tazod','Tanosub','Mubolag‘a','Talmeh'],c:2,w:'Ko‘z yoshini daryodek bo‘rttirib tasvirlash — mubolag‘a.'},
-{q:'“Gul, bulbul, bog‘” so‘zlari birga kelsa, qaysi san’at yuzaga kelishi mumkin?',p:'Gul — bulbul — bog‘.',a:['Tanosub','Tazod','Kinoya','Takror'],c:0,w:'Bu so‘zlar tabiat va bog‘ mavzusiga oid — tanosub.'},
-{q:'“Shamol derazamga qo‘shiq aytdi” jumlasida qaysi san’at bor?',p:'Shamol derazamga qo‘shiq aytdi.',a:['Talmeh','Jonlantirish','Tazod','Takror'],c:1,w:'Shamolga insonning qo‘shiq aytish xususiyati berilgan — jonlantirish.'}],
-exam:[
-{q:'Qaysi javobda talmeh san’ati bor?',p:'Mashhur obraz yoki voqeaga ishorani top.',a:['Yuzing guldek ochildi','Majnun kabi sahrolarda qoldim','Tun bilan kun almashdi','Ko‘nglim, ko‘nglim, tingla'],c:1,w:'Majnun obrazi Layli va Majnun qissasini eslatadi. Mashhur obrazga ishora — talmeh.'},
-{q:'Qaysi misolda istiora bor?',p:'O‘xshatish vositasi ochiq aytilmagan ko‘chma ma’noni top.',a:['Yuzing oydek go‘zal','U sher kabi jasur','Hayot yo‘li uzoq ekan','Tun va kun o‘tdi'],c:2,w:'“Hayot yo‘li”da hayot yo‘lga ko‘chma ma’noda tenglashtirilgan — istiora.'},
-{q:'“Kulib qaradi-yu, ko‘zlari yig‘ladi” ifodasida asosiy san’at qaysi?',p:'Kulib qaradi-yu, ko‘zlari yig‘ladi.',a:['Tazod','Tanosub','Talmeh','Takror'],c:0,w:'Kulish va yig‘lash qarama-qarshi holatlar — tazod.'},
-{q:'Qaysi holatda kinoya bor?',p:'Gap kechikkan odamga aytilyapti.',a:['“Bugun juda erta kelding-a!”','“Yuzing quyoshdek”','“Gul ochildi”','“Tun sokin edi”'],c:0,w:'Kechikkan kishiga “erta kelding” deyish istehzoli, teskari ma’no beradi — kinoya.'},
-{q:'Laf va nashr san’atini aniqlashda nima muhim?',p:'Bir necha tushuncha va ularga mos belgilar berilgan.',a:['Faqat o‘xshatish vositasi','Tushunchalar va ularga mos belgilar munosabati','Faqat qarama-qarshi so‘zlar','Faqat so‘z takrori'],c:1,w:'Laf va nashrda avval aytilgan tushunchalar va keyingi belgilar orasidagi moslik muhim.'},
-{q:'Qaysi qatorda tanosub aniqroq?',p:'Bir mavzuga oid so‘zlarni tanla.',a:['Tun va kunduz','Qalam, daftar, kitob','Yig‘ladim-yig‘ladim','Yuzing oydek'],c:1,w:'Qalam, daftar, kitob — yozish va o‘qish mavzusiga oid tushunchalar.'}]
-};
-let d=read(),mode='basic',deck=[],i=0,right=0,earned=0,combo=0,bestRound=0,locked=false;
-function read(){try{return JSON.parse(localStorage.getItem('sheiryQuest2')||'{}')}catch(e){return {}}}
-function save(){try{localStorage.setItem('sheiryQuest2',JSON.stringify(d))}catch(e){}}
-function screen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function stats(){let xp=d.xp||0;document.getElementById('xp').textContent=xp+' XP';document.getElementById('best').textContent=(d.best||0)+' 🔥';document.getElementById('acc').textContent=d.total?Math.round(d.correct/d.total*100)+'%':'0%';document.getElementById('level').textContent='LEVEL '+(Math.floor(xp/100)+1)+' 🌙';document.getElementById('progressText').textContent=(xp%100)+' / 100 XP';document.getElementById('progress').style.width=(xp%100)+'%'}
-function start(which){mode=which||'basic';deck=[...qs[mode]].sort(()=>Math.random()-.5).slice(0,5);i=right=earned=combo=bestRound=0;screen('quiz');render()}
-function render(){locked=false;let q=deck[i];document.getElementById('count').textContent=(i+1)+' / '+deck.length;document.getElementById('mode').textContent=mode==='exam'?'IMTIHON':'ASOSIY';document.getElementById('combo').textContent='Combo ×'+combo;document.getElementById('qprogress').style.width=(i/deck.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('poem').textContent=q.p;document.getElementById('answers').innerHTML='';q.a.forEach((a,n)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+n)+'. '+a;b.onclick=()=>answer(n,b);document.getElementById('answers').appendChild(b)});document.getElementById('feedback').classList.remove('show')}
-function answer(n,btn){if(locked)return;locked=true;let q=deck[i],bs=[...document.querySelectorAll('.answer')];bs.forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add('correct')});if(n===q.c){right++;combo++;bestRound=Math.max(bestRound,combo);let pts=10+(combo>=3?5:0);earned+=pts;document.getElementById('fbtitle').textContent='To‘g‘ri! +'+pts+' XP ✨';document.getElementById('fbtitle').style.color='var(--ok)';btn.classList.add('correct')}else{combo=0;btn.classList.add('wrong');document.getElementById('fbtitle').textContent='Bu safar emas — o‘rganamiz!';document.getElementById('fbtitle').style.color='var(--bad)'}document.getElementById('combo').textContent='Combo ×'+combo;document.getElementById('fbtext').textContent=q.w;document.getElementById('next').textContent=i===deck.length-1?'Natijani ko‘rish →':'Keyingi savol →';document.getElementById('feedback').classList.add('show')}
-function next(){if(!locked)return;if(i<deck.length-1){i++;render();return}d.xp=(d.xp||0)+earned;d.total=(d.total||0)+deck.length;d.correct=(d.correct||0)+right;d.best=Math.max(d.best||0,bestRound);save();stats();document.getElementById('resultTitle').textContent=right>=4?'Ajoyib natija! 🎉':right>=3?'Yaxshi harakat! ✨':'Davom et, chempion! 💜';document.getElementById('resultText').textContent='Sen '+right+' ta savolga to‘g‘ri javob berding. Izohlarni o‘qib, yana urinib ko‘r!';document.getElementById('score').textContent=right+'/'+deck.length;document.getElementById('earned').textContent='+'+earned+' XP';document.getElementById('resultCombo').textContent=bestRound+' 🔥';screen('result')}
-function home(){stats();screen('home')}
-function review(){document.getElementById('notes').innerHTML='<p><b style="color:var(--g)">Tashbeh</b> — o‘xshatish: “yuzing oydek”.</p><p><b style="color:var(--g)">Istiora</b> — o‘xshatish vositasi ochiq aytilmagan ko‘chma ma’no: “hayot yo‘li”.</p><p><b style="color:var(--g)">Tazod</b> — qarama-qarshi tushunchalar: tun-kun.</p><p><b style="color:var(--g)">Takror</b> — so‘z yoki iborani qayta ishlatish.</p><p><b style="color:var(--g)">Mubolag‘a</b> — bo‘rttirib tasvirlash.</p><p><b style="color:var(--g)">Tanosub</b> — bir mavzuga oid so‘zlar: gul, bulbul, bog‘.</p><p><b style="color:var(--g)">Talmeh</b> — mashhur tarixiy yoki adabiy obrazga ishora.</p><p><b style="color:var(--g)">Jonlantirish</b> — jonsiz narsaga inson xususiyatini berish.</p><p><b style="color:var(--g)">Kinoya</b> — ko‘pincha istehzoli, teskari ma’no.</p><p><b style="color:var(--g)">Laf va nashr</b> — aytilgan tushunchalar va ularga mos belgilar munosabati.</p>';screen('review')}
-function resetProgress(){if(confirm('XP va statistikani yangidan boshlashni xohlaysanmi?')){d={};save();stats();alert('Progress yangilandi!')}}
-stats();if(window.Telegram&&window.Telegram.WebApp){try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}}
-</script></body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09152b">
+  <meta name="description" content="OnaTili Pro — milliy sertifikatga bir qadam yaqinroq.">
+  <title>OnaTili Pro | Bilim — kelajak kaliti!</title>
+  <style>
+    :root{
+      --bg:#071226;--panel:#101f39;--panel2:#142744;--gold:#e8bd62;
+      --gold2:#f5d995;--text:#f5f6fa;--muted:#aab6c9;--line:rgba(255,255,255,.09);
+      --green:#55c99a;--blue:#719cff;--radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 85% 0%,#182d4d 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+    button{font:inherit}
+    .app{max-width:1100px;margin:auto;padding:18px 16px 100px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 22px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .logo{width:46px;height:46px;border:1px solid rgba(232,189,98,.6);border-radius:15px;background:linear-gradient(145deg,#1b3152,#0d1a31);display:grid;place-items:center;color:var(--gold);font-size:24px;box-shadow:0 8px 24px #0004}
+    .brand-name{font-weight:850;letter-spacing:.4px;font-size:18px}
+    .tagline{font-size:10px;color:var(--muted);margin-top:3px}
+    .top-actions{display:flex;gap:8px;align-items:center}
+    .icon-btn{border:1px solid var(--line);background:#ffffff0b;color:var(--text);width:40px;height:40px;border-radius:13px;cursor:pointer}
+    .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#a8792f);color:#18243a;font-weight:900;display:grid;place-items:center}
+    .hero{position:relative;overflow:hidden;border:1px solid rgba(232,189,98,.24);border-radius:26px;padding:25px;background:linear-gradient(115deg,#172b49 0%,#10213b 55%,#182b48 100%);box-shadow:0 18px 50px #0003}
+    .hero:after{content:"✦";position:absolute;right:25px;top:10px;font-size:110px;color:#e8bd6215;transform:rotate(15deg)}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+    h1{font-size:clamp(26px,6vw,42px);line-height:1.13;margin:12px 0 10px;max-width:620px}
+    .hero p{color:#c1ccdc;line-height:1.6;margin:0;max-width:560px;font-size:14px}
+    .hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .primary{border:0;border-radius:13px;padding:13px 18px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#172238;font-weight:850;cursor:pointer;box-shadow:0 8px 20px #e8bd6225}
+    .secondary{border:1px solid var(--line);border-radius:13px;padding:12px 16px;background:#ffffff0b;color:var(--text);font-weight:700;cursor:pointer}
+    .hero-note{font-size:11px;color:#b7c3d4}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:27px 2px 13px}
+    .section-head h2{font-size:18px;margin:0}
+    .section-head span{font-size:11px;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .stat{padding:15px 13px;background:linear-gradient(145deg,#142744,#0e1d34);border:1px solid var(--line);border-radius:17px;min-width:0}
+    .stat-icon{font-size:17px}
+    .stat-value{font-size:21px;font-weight:850;margin:8px 0 2px}
+    .stat-label{font-size:10px;color:var(--muted)}
+    .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+    .quick-card{border:1px solid var(--line);border-radius:18px;background:#ffffff08;padding:16px;text-align:left;color:var(--text);cursor:pointer;min-height:115px;transition:.2s}
+    .quick-card:active{transform:scale(.98)}
+    .quick-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#e8bd621c;color:var(--gold2);font-size:20px;margin-bottom:11px}
+    .quick-card b{display:block;font-size:14px}
+    .quick-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.4}
+    .daily{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px;border:1px solid rgba(85,201,154,.2);border-radius:18px;background:linear-gradient(110deg,#12372f,#10283a);margin-top:22px}
+    .daily h3{font-size:14px;margin:0 0 5px}.daily p{font-size:11px;color:#b6d3ca;margin:0}
+    .daily .quick-icon{background:#55c99a22;color:#7be0b5;flex-shrink:0}
+    .page{display:none;animation:fade .2s ease}.page.active{display:block}
+    @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .page-title{font-size:25px;margin:12px 0 7px}.page-desc{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 20px}
+    .lesson-list{display:grid;gap:10px}
+    .lesson{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);background:#ffffff08;border-radius:16px}
+    .lesson .quick-icon{margin:0;flex-shrink:0}
+    .lesson b{font-size:13px;display:block}.lesson small{font-size:11px;color:var(--muted)}
+    .lesson .arrow{margin-left:auto;color:var(--gold);font-size:20px}
+    .empty-panel{border:1px dashed #ffffff30;border-radius:18px;padding:24px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+    .profile-card{background:linear-gradient(135deg,#1a3152,#10213a);border:1px solid var(--line);padding:20px;border-radius:20px}
+    .profile-row{display:flex;align-items:center;gap:13px}.profile-avatar{width:55px;height:55px;border-radius:18px;background:var(--gold);color:#172238;display:grid;place-items:center;font-size:24px;font-weight:900}
+    .profile-card h3{margin:0 0 4px}.profile-card p{margin:0;color:var(--muted);font-size:12px}
+    .profile-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+    .detail{background:#ffffff0b;padding:13px;border-radius:13px}.detail small{display:block;color:var(--muted);font-size:10px}.detail b{display:block;margin-top:5px;font-size:14px}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#09162bf2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+    .nav-inner{width:min(600px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+    .nav-item{border:0;background:transparent;color:#8998af;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;font-size:9px;cursor:pointer}
+    .nav-item span{font-size:19px}.nav-item.active{color:var(--gold2);background:#e8bd6212}
+    .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,15px);background:#f5d995;color:#172238;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:750;opacity:0;pointer-events:none;transition:.25s;z-index:10;white-space:nowrap;max-width:90vw}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    footer{text-align:center;color:#75839a;font-size:10px;margin:30px 0 5px}
+    @media(min-width:700px){.app{padding:26px 24px 50px}.quick-grid{grid-template-columns:repeat(4,1fr)}.stats{max-width:600px}.bottom-nav{position:sticky;bottom:12px;border:1px solid var(--line);border-radius:18px;margin:25px auto 0;max-width:650px}.hero{padding:36px}.daily{max-width:650px}}
+    @media(max-width:360px){.app{padding-left:12px;padding-right:12px}.stats{gap:7px}.stat{padding:12px 9px}.stat-value{font-size:18px}.brand-name{font-size:16px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">✒</div>
+        <div><div class="brand-name">OnaTili <span style="color:var(--gold)">Pro</span></div><div class="tagline">Bilim — kelajak kaliti!</div></div>
+      </div>
+      <div class="top-actions"><button class="icon-btn" aria-label="Bildirishnomalar" onclick="notify('Bildirishnomalar keyingi bosqichda ulanadi.')">♧</button><div class="avatar">O</div></div>
+    </header>
+
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="eyebrow">Milliy sertifikat sari yo‘l</div>
+        <h1>Bilimingizni<br><span style="color:var(--gold2)">yangi bosqichga</span> olib chiqing.</h1>
+        <p>Ona tili va adabiyot fanlarini tartibli o‘rganing, bilimingizni sinang va natijangizni kuzatib boring.</p>
+        <div class="hero-bottom"><button class="primary" onclick="showPage('lessons')">O‘qishni boshlash&nbsp; →</button><span class="hero-note">📚 Har kuni oz-ozdan — katta natija sari</span></div>
+      </div>
+      <div class="section-head"><h2>Shaxsiy ko‘rsatkichlar</h2><span>Hozircha demo</span></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">⚡</div><div class="stat-value">0 XP</div><div class="stat-label">Tajriba ballari</div></div>
+        <div class="stat"><div class="stat-icon">🪙</div><div class="stat-value">0</div><div class="stat-label">Coin</div></div>
+        <div class="stat"><div class="stat-icon">🏅</div><div class="stat-value">1</div><div class="stat-label">Boshlang‘ich daraja</div></div>
+      </div>
+      <div class="section-head"><h2>O‘quv bo‘limlari</h2><span>Barchasini o‘rganing</span></div>
+      <div class="quick-grid">
+        <button class="quick-card" onclick="showPage('lessons')"><div class="quick-icon">📖</div><b>Darslar</b><small>Mavzularni bosqichma-bosqich o‘rganish</small></button>
+        <button class="quick-card" onclick="showPage('tests')"><div class="quick-icon">✍️</div><b>Testlar</b><small>Bilimingizni savollar bilan tekshirish</small></button>
+        <button class="quick-card" onclick="showPage('mock')"><div class="quick-icon">🎯</div><b>MOCK imtihon</b><small>To‘liq sinov imtihoniga tayyorgarlik</small></button>
+        <button class="quick-card" onclick="showPage('results')"><div class="quick-icon">📊</div><b>Natijalar</b><small>O‘sish va rivojlanishni kuzatish</small></button>
+      </div>
+      <div class="daily"><div><h3>Bugungi maqsad</h3><p>Bir mavzuni o‘rganing va bilimingizni mustahkamlang.</p></div><div class="quick-icon">🌟</div></div>
+    </section>
+
+    <section id="lessons" class="page">
+      <h1 class="page-title">Darslar</h1><p class="page-desc">Ona tili va adabiyot bo‘yicha o‘quv yo‘nalishlari. Dars materiallari keyingi bosqichda joylanadi.</p>
+      <div class="lesson-list">
+        <div class="lesson"><div class="quick-icon">🔤</div><div><b>Fonetika va orfoepiya</b><small>Tovushlar, talaffuz va urg‘u</small></div><span class="arrow">›</span></div>
+        <div class="lesson"><div class="quick-icon">📚</div><div><b>Leksikologiya va frazeologiya</b><small>So‘z ma’nosi va iboralar</small></div><span class="arrow">›</span></div>
+        <div class="lesson"><div class="quick-icon">🧩</div><div><b>So‘z yasalishi va morfemika</b><small>Asos, qo‘shimcha va yasalish</small></div><span class="arrow">›</span></div>
+        <div class="lesson"><div class="quick-icon">📝</div><div><b>Morfologiya</b><small>So‘z turkumlari va grammatik shakllar</small></div><span class="arrow">›</span></div>
+        <div class="lesson"><div class="quick-icon">📐</div><div><b>Sintaksis va punktuatsiya</b><small>So‘z birikmasi, gap va tinish belgilari</small></div><span class="arrow">›</span></div>
+        <div class="lesson"><div class="quick-icon">🎭</div><div><b>Adabiyot</b><small>Asarlar, ijodkorlar va badiiy tahlil</small></div><span class="arrow">›</span></div>
+      </div>
+    </section>
+
+    <section id="tests" class="page">
+      <h1 class="page-title">Testlar</h1><p class="page-desc">Mavzular bo‘yicha testlar va bilimni mustahkamlash mashqlari.</p>
+      <div class="empty-panel">✍️<br><b style="color:var(--text)">Testlar tayyorlanmoqda</b><br>Keyingi bosqichda tekshirilgan savollar, javoblarni avtomatik baholash va xatolar tahlili qo‘shiladi.</div>
+    </section>
+    <section id="mock" class="page">
+      <h1 class="page-title">MOCK imtihon</h1><p class="page-desc">Milliy sertifikat imtihoniga yaqin formatdagi sinovlar.</p>
+      <div class="empty-panel">🎯<br><b style="color:var(--text)">Sinov imtihonlari tayyorlanmoqda</b><br>Rasmiy spetsifikatsiyaga mos savollar tekshirilgach joylanadi.</div>
+    </section>
+    <section id="results" class="page">
+      <h1 class="page-title">Natijalar</h1><p class="page-desc">O‘qish jarayoningiz va yutuqlaringiz shu yerda ko‘rinadi.</p>
+      <div class="empty-panel">📊<br><b style="color:var(--text)">Hozircha natijalar mavjud emas</b><br>Testlarni bajarganingizdan so‘ng natijalar va rivojlanish ko‘rsatkichlari shu bo‘limda aks etadi.</div>
+    </section>
+    <section id="profile" class="page">
+      <h1 class="page-title">Profil</h1><p class="page-desc">O‘quvchi profili va hisob ma’lumotlari.</p>
+      <div class="profile-card"><div class="profile-row"><div class="profile-avatar">O</div><div><h3>O‘quvchi</h3><p>OnaTili Pro foydalanuvchisi</p></div></div>
+        <div class="profile-details"><div class="detail"><small>Daraja</small><b>1 — Boshlovchi</b></div><div class="detail"><small>XP</small><b>0 ball</b></div><div class="detail"><small>Coin</small><b>0</b></div><div class="detail"><small>Premium</small><b>Faollashtirilmagan</b></div></div>
+      </div>
+      <div class="daily"><div><h3>OnaTili Pro</h3><p>Milliy sertifikatga bir qadam yaqinroq.</p></div><div class="quick-icon">✦</div></div>
+    </section>
+    <footer>© 2026 OnaTili Pro · Bilim — kelajak kaliti!</footer>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Asosiy navigatsiya">
+    <div class="nav-inner">
+      <button class="nav-item active" data-page="home" onclick="showPage('home')"><span>⌂</span>Bosh sahifa</button>
+      <button class="nav-item" data-page="lessons" onclick="showPage('lessons')"><span>▤</span>Darslar</button>
+      <button class="nav-item" data-page="tests" onclick="showPage('tests')"><span>✎</span>Testlar</button>
+      <button class="nav-item" data-page="results" onclick="showPage('results')"><span>▥</span>Natijalar</button>
+      <button class="nav-item" data-page="profile" onclick="showPage('profile')"><span>♙</span>Profil</button>
+    </div>
+  </nav>
+  <div id="toast" class="toast" role="status"></div>
+  <script>
+    function showPage(page){
+      document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page));
+      document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    let toastTimer;
+    function notify(message){
+      const el=document.getElementById('toast');
+      el.textContent=message;el.classList.add('show');
+      clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
+    }
+  </script>
+</body>
+</html>
